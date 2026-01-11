@@ -1,0 +1,249 @@
+/* ==========================================
+   COMPANION HUB STYLES
+   Selection screen for 4 AI companions
+   ========================================== */
+
+.companion-hub {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100%;
+}
+
+/* Header */
+.hub-header {
+  margin-bottom: 2rem;
+}
+
+.hub-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hub-icon {
+  width: 48px;
+  height: 48px;
+  padding: 0.75rem;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.hub-title h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.hub-title p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Companions Grid */
+.companions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Companion Card */
+.companion-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.companion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-gradient);
+  opacity: 0.7;
+  transition: opacity 0.3s, height 0.3s;
+}
+
+.companion-card:hover {
+  border-color: var(--card-color);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+}
+
+.companion-card:hover::before {
+  opacity: 1;
+  height: 6px;
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.companion-avatar-large {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.mode-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--card-color);
+  font-weight: 600;
+}
+
+/* Mode-specific badge colors */
+.companion-soft .mode-indicator {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.companion-hard .mode-indicator {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.companion-executive .mode-indicator {
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* Card Body */
+.card-body h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.card-body .subtitle {
+  font-size: 0.85rem;
+  color: var(--card-color);
+  font-weight: 500;
+}
+
+.card-body .description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Traits */
+.card-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trait {
+  padding: 0.25rem 0.625rem;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Card Action */
+.card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--card-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.card-action svg {
+  transition: transform 0.2s;
+}
+
+.companion-card:hover .card-action svg {
+  transform: translateX(4px);
+}
+
+/* Hub Footer */
+.hub-footer {
+  margin-top: 2.5rem;
+}
+
+.memory-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.memory-indicator svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .companion-hub {
+    padding: 1rem;
+  }
+
+  .hub-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .companions-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .companion-card {
+    padding: 1.25rem;
+  }
+}
+
+/* Animation for grid items */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

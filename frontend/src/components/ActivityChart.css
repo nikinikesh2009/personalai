@@ -1,0 +1,119 @@
+.activity-chart {
+  padding: 1.5rem;
+  background: var(--bg-card);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-item::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-item.study::before { background: var(--color-study); }
+.legend-item.health::before { background: var(--color-health); }
+.legend-item.work::before { background: var(--color-work); }
+.legend-item.life::before { background: var(--color-life); }
+
+.chart-container {
+  width: 100%;
+  height: 240px;
+}
+
+.empty-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.empty-chart p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.empty-chart span {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+/* Tooltip */
+.chart-tooltip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.tooltip-header {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.tooltip-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tooltip-item {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.tooltip-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tooltip-item.study::before { background: #6366f1; }
+.tooltip-item.health::before { background: #10b981; }
+.tooltip-item.work::before { background: #f59e0b; }
+.tooltip-item.life::before { background: #ec4899; }
+.tooltip-item.muted { color: var(--text-muted); }
+.tooltip-item.muted::before { display: none; }
+
+@media (max-width: 768px) {
+  .chart-legend {
+    display: none;
+  }
+}
